@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Portfolio - Arrays</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>C++ Portfolio - Arrays</h1>
+        <p>Programs ordered from easiest to hardest</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Program 1 -->
+        <div class="card">
+            <h2>1. Print Cars Array</h2>
+            <p class="desc">Demonstrates a simple string array and printing all elements.</p>
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string cars[4] = {"Volvo", "BMW", "Ford", "Mazda"};
+
+    for (int i = 0; i &lt; 4; i++)
+        cout &lt;&lt; cars[i] &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="card">
+            <h2>2. Dynamic Integer Array Input</h2>
+            <p class="desc">Input array size dynamically and print all elements.</p>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int size;
+    cout &lt;&lt; "Enter the size of the array: ";
+    cin &gt;&gt; size;
+
+    int* arr = new int[size];
+
+    for (int i = 0; i &lt; size; ++i) {
+        cout &lt;&lt; "Enter element " &lt;&lt; i &lt;&lt; ": ";
+        cin &gt;&gt; arr[i];
+    }
+
+    cout &lt;&lt; " --- Printing all elements --- " &lt;&lt; endl;
+    for (int i = 0; i &lt; size; ++i) {
+        cout &lt;&lt; "Element " &lt;&lt; i &lt;&lt; " is: " &lt;&lt; arr[i] &lt;&lt; endl;
+    }
+
+    delete[] arr;
+    return 0;
+}</code></pre>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="card">
+            <h2>3. Calculate Average of Array</h2>
+            <p class="desc">Calculates average of 10 float numbers using a function.</p>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+float calculateAverage(float arr[], int size) {
+    float sum = 0;
+    for (int i = 0; i &lt; size; ++i)
+        sum += arr[i];
+    return sum / size;
+}
+
+int main() {
+    const int SIZE = 10;
+    float numbers[SIZE];
+
+    cout &lt;&lt; " --- Enter 10 numbers --- " &lt;&lt; endl;
+    for (int i = 0; i &lt; SIZE; ++i) {
+        cout &lt;&lt; "Enter number " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; numbers[i];
+    }
+
+    float avg = calculateAverage(numbers, SIZE);
+    cout &lt;&lt; "The average of all numbers is: " &lt;&lt; avg &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+        </div>
+
+        <!-- Program 4 -->
+        <div class="card">
+            <h2>4. Fill, Print, and Search Array</h2>
+            <p class="desc">Input an array, print it, and search for a number.</p>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+const int SIZE = 5;
+
+void fillArr(int arr[], int maxSize) {
+    cout &lt;&lt; " --- Enter " &lt;&lt; maxSize &lt;&lt; " numbers --- " &lt;&lt; endl;
+    for (int i = 0; i &lt; maxSize; ++i) {
+        cout &lt;&lt; "Enter element " &lt;&lt; i &lt;&lt; ": ";
+        cin &gt;&gt; arr[i];
+    }
+}
+
+void printArr(int arr[], int size) {
+    cout &lt;&lt; " --- Array Contents --- " &lt;&lt; endl;
+    for (int i = 0; i &lt; size; ++i)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+}
+
+int searchArr(int arr[], int size, int key) {
+    for (int i = 0; i &lt; size; ++i)
+        if (arr[i] == key) return i;
+    return -1;
+}
+
+int main() {
+    int myArray[SIZE];
+    int searchKey;
+
+    fillArr(myArray, SIZE);
+    printArr(myArray, SIZE);
+
+    cout &lt;&lt; "Enter a number to search for: ";
+    cin &gt;&gt; searchKey;
+
+    int index = searchArr(myArray, SIZE, searchKey);
+    if (index != -1)
+        cout &lt;&lt; "Found " &lt;&lt; searchKey &lt;&lt; " at index " &lt;&lt; index &lt;&lt; endl;
+    else
+        cout &lt;&lt; searchKey &lt;&lt; " was not found in the array." &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+        </div>
+
+        <!-- Program 5 -->
+        <div class="card">
+            <h2>5. Variable and Array Sizes</h2>
+            <p class="desc">Displays the size of different variable types and their arrays.</p>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int var1, ar1[5];
+    float var2, ar2[5];
+    double var3, ar3[5];
+    char var4, ar4[5];
+
+    cout &lt;&lt; "The size of an integer variable is: " &lt;&lt; sizeof(var1) &lt;&lt; endl;
+    cout &lt;&lt; "The size of a float variable is: " &lt;&lt; sizeof(var2) &lt;&lt; endl;
+    cout &lt;&lt; "The size of a double variable is: " &lt;&lt; sizeof(var3) &lt;&lt; endl;
+    cout &lt;&lt; "The size of a char variable is: " &lt;&lt; sizeof(var4) &lt;&lt; endl;
+
+    cout &lt;&lt; endl;
+
+    cout &lt;&lt; "The size of the integer array is: " &lt;&lt; sizeof(ar1) &lt;&lt; endl;
+    cout &lt;&lt; "The size of the float array is: " &lt;&lt; sizeof(ar2) &lt;&lt; endl;
+    cout &lt;&lt; "The size of the double array is: " &lt;&lt; sizeof(ar3) &lt;&lt; endl;
+    cout &lt;&lt; "The size of the char array is: " &lt;&lt; sizeof(ar4) &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Khaled | C++ Portfolio</p>
+    </footer>
+
+</body>
+
+</html>
